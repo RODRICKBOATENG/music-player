@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <h2>🎧 My Music</h2>
+
+    <!-- Search bar -->
+    <input type="text" id="search" placeholder="Search songs..." onkeyup="searchSong()">
+
+    <!-- Song list -->
+    <div class="song-list" id="songList">
+        <button class="song-btn" onclick="playSong('Song 1','song1.mp3')">🎶 Song 1</button>
+        <button class="song-btn" onclick="playSong('Song 2','song2.mp3')">🎶 Song 2</button>
+        <button class="song-btn" onclick="playSong('Song 3','song3.mp3')">🎶 Song 3</button>
+    </div>
+
+    <!-- Now Playing Card -->
+    <div id="nowPlaying" class="now-playing" style="display:none;">
+        <h3 id="currentSong">Song Name</h3>
+        <audio id="audio" controls autoplay></audio>
+        <button onclick="hideNowPlaying()" class="back-btn">⬅️ Back to Playlist</button>
+    </div>
+
+</div>
+
+<!-- Mini persistent player -->
+<div class="mini-player" id="miniPlayer" style="display:none;">
+    <span id="miniSongName">Song Name</span>
+    <button id="miniPlayPause" onclick="toggleMiniPlay()">⏸️</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
